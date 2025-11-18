@@ -1,0 +1,61 @@
+
+@startuml
+package "model" {
+  class Mascota {
+    - Integer id
+    - String nombre
+    - String especie
+    - String raza
+    - LocalDate fechaNacimiento
+    - Character sexo
+    + Integer getId()
+    + void setId(Integer)
+    + String getNombre()
+    + void setNombre(String)
+    + LocalDate getFechaNacimiento()
+    + void setFechaNacimiento(LocalDate)
+  }
+
+  class Microchip {
+    - Integer id
+    - String codigo
+    - LocalDate fechaImplante
+    - String lugar
+    - Integer mascotaId
+    + Integer getId()
+    + void setId(Integer)
+    + Integer getMascotaId()
+    + void setMascotaId(Integer)
+  }
+}
+
+package "dao" {
+  class MascotaDAO {
+    - Connection conn
+    + MascotaDAO(Connection)
+    + int insertar(Mascota)
+    + List<Mascota> listarTodas()
+    + Optional<Mascota> buscarPorId(int)
+    + boolean actualizar(Mascota)
+    + boolean eliminar(int)
+  }
+
+  class MicrochipDAO {
+    - Connection conn
+    + MicrochipDAO(Connection)
+    + int insertar(Microchip)
+    + List<Microchip> listarPorMascota(int)
+    + boolean eliminar(int)
+  }
+}
+
+class AppMain {
+  + static void main(String[] args)
+}
+
+Mascota "1" <-- "*" Microchip : tiene >
+AppMain ..> MascotaDAO : usa >
+AppMain ..> MicrochipDAO : usa >
+MascotaDAO ..> Mascota : maneja >
+MicrochipDAO ..> Microchip : maneja >
+@enduml
